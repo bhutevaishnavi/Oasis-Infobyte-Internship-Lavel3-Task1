@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Pizza Delivery</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .checkout-container {
+      max-width: 900px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .checkout-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .checkout-box h3 {
+      margin-bottom: 15px;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 5px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .order-item img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+    .order-summary p {
+      margin: 5px 0;
+    }
+    .btn {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: green;
+      color: #fff;
+      width: 100%;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Pizza</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="user.html" id="userNav">User</a>
+    </nav>
+  </header>
+
+  <!-- Checkout Section -->
+  <section class="checkout-container">
+    <!-- Delivery Form -->
+    <div class="checkout-box">
+      <h3>Delivery Details</h3>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" required>
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="payment">Payment Method</label>
+          <select id="payment" required>
+            <option value="cod">Cash on Delivery</option>
+            <option value="upi">UPI</option>
+            <option value="card">Credit/Debit Card</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="checkout-box">
+      <h3>Order Summary</h3>
+      <div id="orderSummary"></div>
+      <p id="orderTotal"><strong>Total: ₹0</strong></p>
+      <button id="placeOrderBtn" class="btn btn-primary">Place Order</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Pizza Delivery App. All Rights Reserved.</p>
+  </footer>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const checkoutSummary = document.getElementById("orderSummary"); // ✅ correct ID
+  const orderTotal = document.getElementById("orderTotal");        // ✅ correct ID
+  const placeOrderBtn = document.getElementById("placeOrderBtn");  // ✅ correct ID
+
+  // Load cart from localStorage
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Function to render cart items
+  function renderCheckout() {
+    checkoutSummary.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      checkoutSummary.innerHTML = `<p>Your checkout cart is empty.</p>`;
+      orderTotal.innerHTML = `<strong>Total: ₹0</strong>`;
+      return;
+    }
+
+    cart.forEach((item) => {
+      total += item.price * item.quantity;
+      const div = document.createElement("div");
+      div.classList.add("order-item"); // ✅ match your CSS
+      div.innerHTML = `
+        <img src="${item.image}" alt="${item.name}">
+        <span>${item.name} x ${item.quantity}</span>
+        <span>₹${item.price * item.quantity}</span>
+      `;
+      checkoutSummary.appendChild(div);
+    });
+
+    // Update total section
+    orderTotal.innerHTML = `<strong>Total: ₹${total}</strong>`;
+  }
+
+  renderCheckout();
+
+  // Place Order button
+  placeOrderBtn.addEventListener("click", () => {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+
+    alert("✅ Your order has been placed successfully!");
+
+    // Clear cart after order
+    localStorage.removeItem("cart");
+    cart = window.location.href="index.html"
+    renderCheckout();
+  });
+});
+</script>
+
+
+  <!-- <script src="/js/cart.js"></script> -->
+</body>
+</html>

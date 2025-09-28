@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pizza Delivery App</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+ <header>
+    <h1>Pizza</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="user.html" id="userNav">User</a>
+    </nav>
+  </header>
+     
+
+  <!-- Login Section -->
+  <section class="form-section container">
+    <h2>Login to Your Account</h2>
+    <form id="loginForm" class="form-box">
+  <div class="form-group">
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter your password" required>
+  </div>
+
+  <button type="submit" class="btn">Login</button>
+
+  <p class="form-text">
+    Don’t have an account? <a href="register.html">Register here</a>
+  </p>
+
+  <!-- ✅ Message placeholder -->
+  <p id="loginMessage" style="color:red; margin-top:10px;"></p>
+</form>
+
+    <!-- <div id="loginMessage"></div> -->
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Pizza Delivery App. All Rights Reserved.</p>
+  </footer>
+<!-- At the end of body -->
+<!-- <script src="/frontend/public/js/login.js"></script> -->
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>

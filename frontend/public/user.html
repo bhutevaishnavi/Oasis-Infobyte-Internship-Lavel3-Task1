@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Profile - Pizza Delivery</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    :root {
+      --bg: #fdfdfd;
+      --card: #fff;
+      --accent: green;
+      --muted: #6b7280;
+      --shadow: 0 6px 18px rgba(0,0,0,0.06);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+   /* body {
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: #111;
+      padding: 24px;
+      display:flex;
+      justify-content:center;
+      align-items: center;
+    }*/
+
+    body{
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: #111;
+      padding: 1px;
+      
+    }
+
+
+     /* Navbar */
+    header {
+     background-color: #e80664;
+     color: white;
+     padding: 15px 30px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     position: sticky;
+     top: 0;
+     z-index: 1000;
+    }
+
+  header h1 {
+    font-size: 1.6rem;
+   }
+
+  nav {
+   display: flex;
+   gap: 20px;
+  }
+
+  nav a {
+   color: white;
+   text-decoration: none;
+   font-weight: bold;
+   padding: 8px 12px;
+   transition: background 0.3s;
+  }
+
+  nav a:hover {
+   color: black;
+   text-decoration: underline;
+   line-height: 1.7;
+   text-decoration-color: #fafafa;
+  
+  }
+
+
+
+    .profile-card {
+      background: var(--card);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 28px;
+      max-width: 600px;
+      width: 100%;
+      margin-top: 8%;
+      margin-left: 30%;
+    }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 3px solid var(--accent);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .user-info h2 {
+      font-size: 22px;
+      margin: 0;
+    }
+    .user-info p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .details {
+      border-top: 1px solid #eee;
+      padding-top: 18px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .detail-row span:first-child {
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #ddd;
+      color: #333;
+    }
+    @media (max-width:480px) {
+      .profile-header { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Pizza</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="user.html" id="userNav">User</a>
+    </nav>
+  </header>
+  
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="avatar">
+        <img src="/image/user-profile.jpg" alt="User Avatar"/>
+      </div>
+      <div class="user-info">
+        <h2>John Doe</h2>
+        <p>john.doe@example.com</p>
+      </div>
+    </div>
+    <div class="details">
+      <div class="detail-row">
+        <span>Username:</span>
+        <span>john_d</span>
+      </div>
+      <div class="detail-row">
+        <span>Phone:</span>
+        <span>+91 9876543210</span>
+      </div>
+      <div class="detail-row">
+        <span>Address:</span>
+        <span>Nagpur, India</span>
+      </div>
+      <div class="detail-row">
+        <span>Member Since:</span>
+        <span>Jan 2024</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary">Edit Profile</button>
+      <button class="btn btn-outline">Logout</button>
+    </div>
+  </div>
+ 
+   <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const nameEl = document.querySelector(".user-info h2");
+  const emailEl = document.querySelector(".user-info p");
+  const details = document.querySelector(".details");
+  const editBtn = document.querySelector(".btn-primary");
+
+  // Function to render details
+  function renderDetails(user) {
+    details.innerHTML = `
+      <div class="detail-row">
+        <span>Username:</span>
+        <span>${user.username || user.name}</span>
+      </div>
+      <div class="detail-row">
+        <span>Phone:</span>
+        <span>${user.phone || "Not provided"}</span>
+      </div>
+      <div class="detail-row">
+        <span>Address:</span>
+        <span>${user.address || "Not provided"}</span>
+      </div>
+      <div class="detail-row">
+        <span>Member Since:</span>
+        <span>${user.createdAt ? new Date(user.createdAt).toDateString() : "2025"}</span>
+      </div>
+    `;
+  }
+
+  renderDetails(user);
+  nameEl.innerText = user.name || "Guest User";
+  emailEl.innerText = user.email || "";
+
+  // Logout
+  document.querySelector(".btn-outline").addEventListener("click", () => {
+    localStorage.removeItem("user");
+    alert("Logged out successfully!");
+    window.location.href = "login.html";
+  });
+
+  // Edit Profile functionality
+  let editing = false;
+  editBtn.addEventListener("click", () => {
+    if (!editing) {
+      // Replace details with input fields
+      details.innerHTML = `
+        <div class="detail-row">
+          <span>Name:</span>
+          <input type="text" id="edit-name" value="${user.name || ""}">
+        </div>
+        <div class="detail-row">
+          <span>Username:</span>
+          <input type="text" id="edit-username" value="${user.username || ""}">
+        </div>
+        <div class="detail-row">
+          <span>Phone:</span>
+          <input type="text" id="edit-phone" value="${user.phone || ""}">
+        </div>
+        <div class="detail-row">
+          <span>Address:</span>
+          <input type="text" id="edit-address" value="${user.address || ""}">
+        </div>
+      `;
+      editBtn.innerText = "Save Changes";
+      editing = true;
+    } else {
+      // Save changes
+      user.name = document.getElementById("edit-name").value;
+      user.username = document.getElementById("edit-username").value;
+      user.phone = document.getElementById("edit-phone").value;
+      user.address = document.getElementById("edit-address").value;
+
+      localStorage.setItem("user", JSON.stringify(user));
+      nameEl.innerText = user.name;
+      emailEl.innerText = user.email || "";
+
+      renderDetails(user);
+      editBtn.innerText = "Edit Profile";
+      editing = false;
+      alert("Profile updated successfully!");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

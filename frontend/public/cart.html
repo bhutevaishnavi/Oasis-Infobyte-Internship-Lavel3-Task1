@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - Pizza Delivery</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+ 
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>Pizza</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="cart.html" class="active">Cart</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a> 
+      <a href="user.html" id="userNav">User</a>
+      
+    </nav>
+  </header>
+
+  <!-- Cart Section -->
+  <section class="cart container">
+    <h2>🛒 Your Cart</h2>
+
+    <!-- Cart Table -->
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Pizza</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body">
+        <!-- Dynamic rows go here -->
+      </tbody>
+    </table>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <h3>Cart Summary</h3>
+      <p>Subtotal: <span id="subtotal">₹0</span></p>
+      <p>Delivery: <span id="delivery">₹50</span></p>
+      <p><strong>Total: <span id="total">₹50</span></strong></p>
+      <div class="buttons">
+        <button class="btn btn-outline" onclick="window.location.href='menu.html'">Continue Shopping</button>
+        <button class="btn btn-primary" onclick="window.location.href='checkout.html'">Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Pizza Delivery App. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function loadCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartBody = document.getElementById("cart-body");
+      const subtotalEl = document.getElementById("subtotal");
+      const totalEl = document.getElementById("total");
+      let subtotal = 0;
+
+      cartBody.innerHTML = "";
+
+      cart.forEach((item, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>
+            <div class="pizza-info">
+              <img src="${item.image}" alt="${item.name}">
+              <span>${item.name}</span>
+            </div>
+          </td>
+          <td>₹${item.price}</td>
+          <td><input type="number" min="1" value="${item.quantity}" data-index="${index}" class="qty-input"></td>
+          <td>₹${item.price * item.quantity}</td>
+          <td><button class="btn btn-remove" onclick="removeItem(${index})">❌</button></td>
+        `;
+
+        cartBody.appendChild(row);
+        subtotal += item.price * item.quantity;
+      });
+
+      subtotalEl.textContent = "₹" + subtotal;
+      const delivery = cart.length > 0 ? 50 : 0;
+      totalEl.textContent = "₹" + (subtotal + delivery);
+
+      // Quantity change listener
+      document.querySelectorAll(".qty-input").forEach(input => {
+        input.addEventListener("change", (e) => {
+          const index = e.target.dataset.index;
+          cart[index].quantity = parseInt(e.target.value);
+          localStorage.setItem("cart", JSON.stringify(cart));
+          loadCart(); // re-render
+        });
+      });
+    }
+
+    function removeItem(index) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", loadCart);
+  </script>
+</body>
+</html>
